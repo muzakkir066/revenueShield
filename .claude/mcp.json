@@ -1,0 +1,21 @@
+{
+  "_comment": "MCP (Model Context Protocol) servers — extend Claude Code with external tools. Uncomment sections you want to enable and fill in env vars.",
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "./"]
+    }
+    ,
+    "//postgres": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"],
+      "note": "Uncomment for DB queries from Claude Code. DO NOT point at production."
+    },
+    "//github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "<your-token>" },
+      "note": "Uncomment to let Claude manage issues/PRs."
+    }
+  }
+}
